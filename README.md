@@ -25,65 +25,66 @@ type User struct {
 }
 ```
 
-
 ## API Endpoints
 
-### 1. Create User
-**POST** /users/  
+1. Create User
+```
+POST /users/  
 
-**Body (JSON):**
+Body (JSON):
 {
   "name": "Piter"
 }
 
-**Response (201 Created):**
+Response (201 Created):
 {
   "id": 1,
   "name": "Piter",
   "useds": 0
 }
+```
 
-### 2. Get User
+2. Get User
+```
+GET /users/:id  
 
-**GET** /users/:id  
-
-**Response (200 OK):**
+Response (200 OK):
 {
   "id": 1,
   "name": "Piter",
   "useds": 0
 }
+```
+3. Update User
+```
+PUT /users/:id  
 
-### 3. Update User
-
-**PUT** /users/:id
-
-**Body (JSON):**
+Body (JSON):
 {
   "name": "New Name"
 }
 
-**Response (200 OK):**
+Response (200 OK):
 {
   "id": 1,
   "name": "New Name",
   "useds": 0
 }
+```
+4. Delete User
+```
+DELETE /users/:id  
 
-### 4. Delete User
-
-**DELETE** /users/:id 
-
-**Response (200 OK):**
+Response (200 OK):
 {
   "status": "deleted"
 }
+```
+5. Get All Users
+```
+GET /users/  
 
-### 5. Get All Users
-
-**GET** /users/  
-
-**Response (200 OK):**
+Response (200 OK):
 [
   {
     "id": 1,
@@ -96,14 +97,15 @@ type User struct {
     "useds": 3
   }
 ]
+```
+6. Increment User `useds`
+```
+PUT /users/:id/increment  
 
-### 6. Increment User `useds`
-
-**PUT** /users/:id/increment  
-
-**Response (200 OK):**
+Response (200 OK):
 {
   "id": 1,
   "name": "Piter",
   "useds": 1
 }
+```
